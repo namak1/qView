@@ -285,7 +285,7 @@ double hexadecimalNumber(const QString &text)
                 continue;
             ++bitCount;
             if (bitCount <= 53)
-                significand = (significand << 1) | set;
+                significand = (significand << 1) | static_cast<quint64>(set);
             else if (bitCount == 54)
                 roundBit = set;
             else
