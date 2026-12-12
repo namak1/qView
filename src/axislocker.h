@@ -8,9 +8,7 @@
 class AxisLocker
 {
 public:
-    AxisLocker();
-
-    QPoint filterMovement(const QPoint delta, const Qt::ScrollPhase phase, const bool isUniAxis);
+    QPoint filterMovement(const QPoint delta, const Qt::ScrollPhase phase, const bool isUniAxis, const int autoResetDuration);
 
     void reset();
 
@@ -26,7 +24,6 @@ private:
     QVariant customData;
 
     int lockMovementDistance {2};
-    int autoResetDuration {250};
 };
 
 #endif // AXISLOCKER_H

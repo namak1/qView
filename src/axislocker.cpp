@@ -2,14 +2,7 @@
 #include <QDebug>
 #include <QPoint>
 
-AxisLocker::AxisLocker()
-{
-#ifdef Q_OS_MACOS
-    autoResetDuration = 125;
-#endif
-}
-
-QPoint AxisLocker::filterMovement(const QPoint delta, const Qt::ScrollPhase phase, const bool isUniAxis)
+QPoint AxisLocker::filterMovement(const QPoint delta, const Qt::ScrollPhase phase, const bool isUniAxis, const int autoResetDuration)
 {
     const bool isRealMovement = phase == Qt::NoScrollPhase || phase == Qt::ScrollUpdate;
 

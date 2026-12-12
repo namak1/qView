@@ -378,12 +378,28 @@ void QVGraphicsView::wheelEvent(QWheelEvent *event)
     const bool hasVerticalAction = verticalAction != Qv::ViewportScrollAction::None;
     if (!hasHorizontalAction && !hasVerticalAction)
         return;
+
+    const auto getAxisLockerAutoResetDuration = [=]() {
+#ifdef Q_OS_MACOS
+        if (event->pointingDevice()->type() == QInputDevice::DeviceType::TouchPad)
+        {
+            if (event->phase() == Qt::ScrollUpdate)
+                return 125;
+            if (event->phase() == Qt::NoScrollPhase)
+                return 350;
+        }
+#endif
+        return 250;
+    };
+
     const QPoint baseDelta(
         hasHorizontalAction ? event->angleDelta().x() : 0,
         hasVerticalAction ? event->angleDelta().y() : 0
     );
     const bool useAxisLocker = horizontalAction != verticalAction || !Qv::scrollActionIsSelfCompatible(horizontalAction);
-    const QPoint effectiveDelta = useAxisLocker ? scrollAxisLocker.filterMovement(baseDelta, event->phase(), hasHorizontalAction != hasVerticalAction) : baseDelta;
+    const QPoint effectiveDelta = useAxisLocker ?
+        scrollAxisLocker.filterMovement(baseDelta, event->phase(), hasHorizontalAction != hasVerticalAction, getAxisLockerAutoResetDuration()) :
+        baseDelta;
     const Qv::ViewportScrollAction effectiveAction =
         effectiveDelta.x() != 0 ? horizontalAction :
         effectiveDelta.y() != 0 ? verticalAction :
