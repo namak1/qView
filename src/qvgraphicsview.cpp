@@ -11,6 +11,7 @@
 #include <QMessageBox>
 #include <QtMath>
 #include <QGestureEvent>
+#include <QNativeGestureEvent>
 #include <QScrollBar>
 
 QVGraphicsView::QVGraphicsView(QWidget *parent) : QGraphicsView(parent)
@@ -293,15 +294,24 @@ bool QVGraphicsView::event(QEvent *event)
 {
     if (event->type() == QEvent::Gesture)
     {
-        QGestureEvent *gestureEvent = static_cast<QGestureEvent*>(event);
-        if (QGesture *pinch = gestureEvent->gesture(Qt::PinchGesture))
+        const QGestureEvent *gestureEvent = static_cast<QGestureEvent*>(event);
+        if (const QGesture *pinch = gestureEvent->gesture(Qt::PinchGesture))
         {
-            QPinchGesture *pinchGesture = static_cast<QPinchGesture*>(pinch);
+            const QPinchGesture *pinchGesture = static_cast<const QPinchGesture*>(pinch);
             if (pinchGesture->changeFlags() & QPinchGesture::ScaleFactorChanged)
             {
-                const QPoint hotPoint = mapFromGlobal(pinchGesture->hotSpot().toPoint());
-                zoomRelative(pinchGesture->scaleFactor(), hotPoint);
+                zoomRelative(pinchGesture->scaleFactor(), mapFromGlobal(pinchGesture->hotSpot().toPoint()));
             }
+            return true;
+        }
+    }
+    else if (event->type() == QEvent::NativeGesture)
+    {
+        const QNativeGestureEvent *gesture = static_cast<QNativeGestureEvent*>(event);
+        if (gesture->gestureType() == Qt::ZoomNativeGesture)
+        {
+            zoomRelative(1.0 + gesture->value(), gesture->position().toPoint());
+            event->accept();
             return true;
         }
     }
