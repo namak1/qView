@@ -228,6 +228,7 @@ void QVOptionsDialog::syncSettings(bool defaults, bool makeConnections)
     syncCheckbox(ui->menubarCheckbox, "menubarenabled", defaults, makeConnections);
     // fullscreendetails
     syncCheckbox(ui->detailsInFullscreen, "fullscreendetails", defaults, makeConnections);
+    syncCheckbox(ui->fullscreenOnOpenCheckbox, "fullscreenonopen", defaults, makeConnections);
     // mainmenuicons
     syncCheckbox(ui->mainMenuIconsCheckbox, "mainmenuicons", defaults, makeConnections);
     // contextmenuicons

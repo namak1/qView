@@ -203,7 +203,10 @@ bool QVApplication::event(QEvent *event)
 
 void QVApplication::openFile(MainWindow *window, const QString &file, bool resize)
 {
-    window->setJustLaunchedWithImage(resize);
+    const bool startFullscreen = resize && !file.isEmpty() && qvApp->getSettingsManager().getBoolean("fullscreenonopen");
+    window->setJustLaunchedWithImage(resize && !startFullscreen);
+    if (startFullscreen && !window->isFullScreen())
+        window->toggleFullScreen();
     window->openFile(file);
 }
 

@@ -513,7 +513,7 @@ void MainWindow::paintEvent(QPaintEvent *event)
 
     if (viewportRect.isValid())
     {
-        if (checkerboardBackground && getIsPixmapLoaded())
+        if (!isFullScreen() && checkerboardBackground && getIsPixmapLoaded())
         {
             const int gridSize = 16;
             const QColor darkColor = QColor(204, 204, 204);
@@ -537,7 +537,8 @@ void MainWindow::paintEvent(QPaintEvent *event)
         }
         else
         {
-            const QColor &backgroundColor = customBackgroundColor.isValid() ? customBackgroundColor : painter.background().color();
+            const QColor backgroundColor = isFullScreen() ? QColor(Qt::black) :
+                (customBackgroundColor.isValid() ? customBackgroundColor : painter.background().color());
             painter.fillRect(viewportRect, backgroundColor);
 
             if (getCurrentFileDetails().errorData.has_value())
@@ -574,6 +575,7 @@ void MainWindow::fullscreenChanged()
     updateMenuBarVisible();
 
     graphicsView->setCursorVisible(true);
+    update();
 }
 
 void MainWindow::pauseChanged()

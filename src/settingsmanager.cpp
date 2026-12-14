@@ -202,7 +202,7 @@ void SettingsManager::initializeSettingsLibrary()
 
     // Window
     settingsLibrary.insert("bgcolorenabled", {true, {}});
-    settingsLibrary.insert("bgcolor", {"#212121", {}});
+    settingsLibrary.insert("bgcolor", {"#000000", {}});
     settingsLibrary.insert("checkerboardbackground", {false, {}});
     settingsLibrary.insert("titlebarmode", enumSetting(Qv::TitleBarText::Minimal));
     settingsLibrary.insert("customtitlebartext", {"%z - %n", {}});
@@ -214,6 +214,7 @@ void SettingsManager::initializeSettingsLibrary()
     settingsLibrary.insert("quitonlastwindow", {false, {}});
     settingsLibrary.insert("menubarenabled", {false, {}});
     settingsLibrary.insert("fullscreendetails", {false, {}});
+    settingsLibrary.insert("fullscreenonopen", {true, {}});
 #if defined Q_OS_MACOS && QT_VERSION < QT_VERSION_CHECK(6, 8, 0)
     settingsLibrary.insert("mainmenuicons", {false, {}});
     settingsLibrary.insert("contextmenuicons", {false, {}});
